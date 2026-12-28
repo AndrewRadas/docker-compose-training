@@ -51,3 +51,18 @@
     </div>
 </body>
 </html>
+<?php
+try {
+    $pg = new PDO('pgsql:host=postgresql;port=5432;dbname=app_pg', 'app_user', 'app_password', [
+        PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION
+    ]);
+    $rows = $pg->query('SELECT id, title FROM pg_items ORDER BY id')->fetchAll(PDO::FETCH_ASSOC);
+    echo '<h3>PostgreSQL</h3><ul>';
+    foreach ($rows as $r) {
+        echo '<li>' . htmlspecialchars((string)$r['id']) . ': ' . htmlspecialchars((string)$r['title']) . '</li>';
+    }
+    echo '</ul>';
+} catch (Throwable $e) {
+    echo '<p>PG error: ' . htmlspecialchars($e->getMessage()) . '</p>';
+}
+?>
