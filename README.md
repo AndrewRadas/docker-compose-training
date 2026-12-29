@@ -57,7 +57,7 @@ docker compose exec postgresql psql -U app_user -d app_pg -c "SELECT * FROM pg_i
 ## Остановка проекта
 
 ```bash
-docker compose ps
+docker compose down
 ```
 
 ## Результат
