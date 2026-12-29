@@ -65,7 +65,3 @@ docker compose ps
 Разработано приложение, использующее две независимые системы 
 управления базами данных — MySQL и PostgreSQL. 
 Все четыре контейнера успешно запущены, подключение к обеим базам данных проверено.
-
-
-docker compose pull postgresql
-docker compose up -d --build
